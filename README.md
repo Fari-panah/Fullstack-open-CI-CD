@@ -2,6 +2,10 @@
 
 This repository is used for the CI/CD module of the Full Stack Open course
 
+The application is available at:
+https://fullstack-open-ci-cd-5g9s.onrender.com
+
+
 ## Commands
 
 Start by running `npm install` inside the project folder
