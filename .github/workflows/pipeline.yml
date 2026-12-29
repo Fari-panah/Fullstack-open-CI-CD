@@ -41,6 +41,25 @@ jobs:
         if: ${{ github.event_name == 'push' && !contains(join(github.event.commits.*.message,' '), '#skip') }}
         run: curl ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
 
+      - name: Notify Discord on failure
+        uses: sarisia/actions-status-discord@v1
+        if: ${{ failure() }}
+        with: 
+         webhook: ${{ secrets.DISCORD_WEBHOOK }}
+         status: Failure
+         title:  Failed
+         description: |
+          Repository: ${{ github.repository }}
+          Author: ${{ github.actor }}
+          Job: simple_deployment_pipeline
+          Commit: ${{ github.sha }}
+          Commit message: ${{ github.event.head_commit.message }}
+          Workflow: ${{ github.workflow }}
+          Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+
+
+
   tag_release:
     needs: [simple_deployment_pipeline]
     if: ${{ github.event_name == 'push' && !contains(join(github.event.commits.*.message,' '), '#skip') }}
@@ -59,6 +78,25 @@ jobs:
       env:
        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
        DEFAULT_BUMP: patch
+
+    - name: Notify Discord on successful release 
+      if: ${{ success() }}
+      uses: sarisia/actions-status-discord@v1
+      with:
+        webhook: ${{ secrets.DISCORD_WEBHOOK }}
+        status: Success
+        title: Deployment Successful
+        description: |
+          A new version was deployed successfully
+          Repository: ${{ github.repository }}
+          Commit: ${{ github.sha }}
+          Workflow: ${{ github.workflow }}
+
+
+
+
+
+
 
 
 
