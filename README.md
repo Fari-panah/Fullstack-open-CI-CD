@@ -9,6 +9,8 @@ Testing pull request workflow...
 ## Commands
 
 Start by running `npm install` inside the project folder
+added for testing #skip
+
 
 `npm start` to run the webpack dev server
 `npm test` to run tests
